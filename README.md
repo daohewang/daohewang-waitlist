@@ -34,3 +34,29 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Deployment
+
+- **Env**: Set `DATABASE_URL` in Vercel Project Settings → Environment Variables.
+- **Value**:
+
+```bash
+postgresql://root:i5aXF1qApDgLwn4bGI3QJN98k6t2Z07e@sjc1.clusters.zeabur.com:30387/zeabur
+```
+
+- **Build Command**: default
+- **Install Command**: default
+- **Prisma**: Enable `Post-install Command` in Vercel if desired, or run once locally:
+
+```bash
+npm run prisma:generate
+npm run prisma:db:push
+```
+
+## Local development
+
+```bash
+cp .env.example .env # if not present
+npm i
+npm run dev
+```
