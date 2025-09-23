@@ -26,9 +26,10 @@ export default function Home() {
       setStatus("success");
       setMessage("已加入 Waitlist，感谢！");
       setEmail("");
-    } catch (err: any) {
+    } catch (err: unknown) {
       setStatus("error");
-      setMessage(err?.message || "请求失败");
+      const msg = err instanceof Error ? err.message : typeof err === "string" ? err : "请求失败";
+      setMessage(msg);
     }
   }
 
